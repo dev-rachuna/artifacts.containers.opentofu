@@ -11,19 +11,9 @@ env:
   LANG: C.UTF-8
 
 before_build_commands:
-  ## removal of default user 'ubuntu'
-  - chmod +x bin/removal_default_user
-  ## install opentofu
-  - curl --proto '=https' --tlsv1.2 -fsSL https://get.opentofu.org/install-opentofu.sh -o install-opentofu.sh
-  - chmod +x install-opentofu.sh
-  ## terraform docs
-  - curl -sLo ./terraform-docs.tar.gz https://github.com/terraform-docs/terraform-docs/releases/download/v0.24.0/terraform-docs-v0.24.0-linux-amd64.tar.gz
-  - tar -xzf terraform-docs.tar.gz
-  - chmod +x terraform-docs
-  ## terraform lint
-  - curl -sLo ./tflint_linux_amd64.zip https://github.com/terraform-linters/tflint/releases/download/v0.62.1/tflint_linux_amd64.zip
-  - unzip tflint_linux_amd64.zip
-  - chmod +x tflint
+  ## add execute permissions to scripts
+  - chmod +x bin/*
+
 
 packages:
   - bash
@@ -41,23 +31,12 @@ packages:
 
 custom_repos:
 
-extra_commands:
-  - ./tmp/removal_default_user
-  - /tmp/install-opentofu.sh --install-method standalone
-  - rm -fr /tmp/install-opentofu.sh
-  - tofu --version
-  - terraform-docs -v
-  - tflint --version
-
 copy:
-  - source: bin/removal_default_user
-    destination: /tmp/removal_default_user
-  - source: install-opentofu.sh
-    destination: /tmp/install-opentofu.sh
-  - source: terraform-docs
-    destination: /usr/local/bin/terraform-docs
-  - source: tflint
-    destination: /usr/local/bin/tflint
+  - source: bin
+    destination: /tmp/bin
+
+extra_commands:
+  - find /tmp/bin -maxdepth 1 -type f -executable -exec {} \;
 
 user:
   name: nonroot
