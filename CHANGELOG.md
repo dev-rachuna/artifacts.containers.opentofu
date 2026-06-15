@@ -1,3 +1,11 @@
+# CHANGELOG
+
+## [1.1.2](https://gitlab.com/dev.rachuna/artifacts/containers/opentofu/compare/1.1.1...1.1.2) (2026-06-15)
+
+### 🐛 Bug Fixes 🐛
+
+* Patch management 2026-06-15 ([a1626f9](https://gitlab.com/dev.rachuna/artifacts/containers/opentofu/commit/a1626f9d505c063246e1bee5f8b4facda1e87a60))
+
 ## [1.1.1](https://gitlab.com/dev.rachuna/artifacts/containers/opentofu/compare/1.1.0...1.1.1) (2026-06-12)
 
 ### 🐛 Bug Fixes 🐛
